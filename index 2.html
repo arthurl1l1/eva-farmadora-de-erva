@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmar Erva</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #f8fff5;
+      background: radial-gradient(circle at top, #244d32, #10251a 65%, #09140e);
+    }
+    main { text-align: center; width: min(100%, 620px); }
+    h1 { margin: 0 0 12px; font-size: clamp(2rem, 7vw, 3.5rem); }
+    p { color: #c9dfcc; margin: 0 0 28px; }
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 17px 34px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #102516;
+      background: linear-gradient(135deg, #b8f36b, #68d47c);
+      cursor: pointer;
+      box-shadow: 0 8px 0 #347a48, 0 14px 30px #0006;
+      transition: transform .15s, box-shadow .15s;
+    }
+    button:hover { transform: translateY(-2px); box-shadow: 0 10px 0 #347a48, 0 18px 34px #0007; }
+    button:active { transform: translateY(5px); box-shadow: 0 3px 0 #347a48; }
+    #surpresa { display: none; margin: 34px auto 0; animation: aparecer .45s ease-out both; }
+    #surpresa.mostrar { display: block; }
+    .fala {
+      display: inline-block;
+      max-width: 100%;
+      margin-bottom: 18px;
+      padding: 16px 20px;
+      border-radius: 20px;
+      background: #fff;
+      color: #203526;
+      font-size: clamp(1.05rem, 4vw, 1.35rem);
+      font-weight: 800;
+      line-height: 1.4;
+      box-shadow: 0 8px 24px #0004;
+    }
+    .personagem {
+      display: block;
+      width: min(100%, 340px);
+      margin: 0 auto;
+      filter: drop-shadow(0 16px 18px #0006);
+    }
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(18px) scale(.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>🌿 Hora de farmar!</h1>
+    <p>Aperte o botão e venha com a gente.</p>
+    <button id="farmar" type="button">Farmar erva</button>
+
+    <section id="surpresa" aria-live="polite">
+      <div class="fala">Não durma! Venha farmar erva com a genteee! 💚</div>
+      <svg class="personagem" viewBox="0 0 320 350" role="img" aria-label="Menina ilustrada de cabelos castanho-escuros lisos">
+        <defs>
+          <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#392018"/>
+            <stop offset="1" stop-color="#170e0c"/>
+          </linearGradient>
+          <linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#a5e66b"/>
+            <stop offset="1" stop-color="#4ba968"/>
+          </linearGradient>
+        </defs>
+        <!-- cabelo atrás -->
+        <path d="M75 125 Q60 35 160 28 Q260 35 245 130 L250 285 Q220 315 205 280 L115 285 Q90 315 70 280 Z" fill="url(#hair)"/>
+        <!-- pescoço -->
+        <path d="M135 220 L135 260 Q160 282 185 260 L185 220" fill="#d99c78"/>
+        <!-- corpo -->
+        <path d="M80 345 Q85 265 135 250 L160 270 L185 250 Q235 265 240 345 Z" fill="url(#shirt)"/>
+        <!-- rosto -->
+        <path d="M105 115 Q105 65 160 65 Q215 65 215 115 L208 190 Q200 235 160 240 Q120 235 112 190 Z" fill="#efbd9b"/>
+        <!-- franja e laterais -->
+        <path d="M104 140 Q88 65 145 48 Q205 30 222 92 Q227 112 216 143 Q204 105 185 91 Q154 119 108 116 Z" fill="url(#hair)"/>
+        <path d="M106 118 Q94 155 105 220 L83 260 Q66 215 76 135 Z" fill="#2a1712"/>
+        <path d="M214 116 Q230 155 216 220 L238 260 Q254 210 244 135 Z" fill="#21120f"/>
+        <!-- olhos -->
+        <ellipse cx="137" cy="165" rx="6" ry="8" fill="#35221d"/>
+        <ellipse cx="184" cy="165" rx="6" ry="8" fill="#35221d"/>
+        <path d="M151 205 Q160 214 171 205" fill="none" stroke="#a64e55" stroke-width="4" stroke-linecap="round"/>
+        <path d="M124 150 Q136 143 147 150 M174 150 Q186 143 197 150" fill="none" stroke="#53332b" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="121" cy="190" r="8" fill="#e99b91" opacity=".5"/>
+        <circle cx="199" cy="190" r="8" fill="#e99b91" opacity=".5"/>
+        <!-- detalhe -->
+        <path d="M160 270 L160 345" stroke="#e0ffbf" stroke-width="3" opacity=".6"/>
+        <path d="M100 292 Q80 270 64 285 M220 292 Q240 270 256 285" fill="none" stroke="#efbd9b" stroke-width="15" stroke-linecap="round"/>
+      </svg>
+    </section>
+  </main>
+  <script>
+    const botao = document.getElementById('farmar');
+    const surpresa = document.getElementById('surpresa');
+    botao.addEventListener('click', () => {
+      surpresa.classList.add('mostrar');
+      botao.textContent = 'Farmar mais uma vez 🌿';
+    });
+  </script>
+</body>
+</html>
